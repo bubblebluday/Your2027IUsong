@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Draw your IU song for 2027</title>
+<meta name="claude:search" content="A fan-made New Year song draw inspired by IU. Press the button and a lilac ticket booth prints a receipt with a song title and a fortune message. Also a fortune gacha or omikuji.">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#5b3a93}
+*{box-sizing:border-box}
+body{margin:0;background:#5b3a93;color:#fff;font-family:'Courier Prime','Nanum Gothic Coding',monospace;text-align:center}
+main{max-width:360px;margin:auto;padding:24px 16px}
+h1{font-size:1.6rem;margin:0 0 16px}
+.booth{background:#2e1b52;border-radius:16px;padding:20px;box-shadow:0 6px 14px #0006}
+button{font:700 1.2rem 'Courier Prime',monospace;background:#e9defc;color:#2e1b52;border:0;border-radius:8px;padding:12px 44px;cursor:pointer;box-shadow:0 4px 0 #9d7fd1}
+button:disabled{opacity:.6}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.slot{height:12px;background:#0d0618;border-radius:6px;margin-top:22px}
+.feed{overflow:hidden;margin:-6px 18px 0;padding-bottom:20px;min-height:30px}
+#out{filter:drop-shadow(0 8px 8px #0007)}
+.receipt{color:#2b2a28;padding:22px 18px 26px;font-size:.85rem;background-color:#f7f5ee;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,#0000000d,#0000 12%,#fff6 45%,#0000 80%,#00000012);-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 51% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 51% repeat-x}
+.receipt h2{font-size:1.25rem;margin:4px 0;letter-spacing:2px}
+.receipt p{margin:4px 0}
+hr{border:0;border-top:1px dashed #2b2a28;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:12px;text-align:left}
+.row b{text-align:right}
+.msg{font-size:1.05rem;white-space:pre-line;word-break:keep-all;line-height:1.6;padding:8px 0}
+.bars{height:44px;margin-top:10px;background:repeating-linear-gradient(90deg,#222 0 2px,#0000 2px 4px,#222 4px 5px,#0000 5px 8px,#222 8px 12px,#0000 12px 14px)}
+.print{animation:out 2s steps(24)}
+@keyframes out{from{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){.print{animation:none}}
+ul{list-style:none;padding:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Draw your IU song<br>for 2027</h1>
+<div class="booth"><button id="btn">Draw</button><div class="slot"></div></div>
+<div class="feed" aria-live="polite"><div id="out"></div></div>
+<ul id="past"></ul>
+<p>Fan-made, not official.</p>
+</main>
+<script>
+// EDIT HERE: ["song", "album", "paste your lyric line between these quotes"],
+const songs = [
+["좋은 날","Real",""],
+["팔레트","Palette",""],
+["밤편지","Palette",""],
+["금요일에 만나요","Modern Times – Epilogue",""],
+["Blueming","Love poem",""],
+["에잇","에잇 (single)",""],
+["Celebrity","LILAC",""],
+["라일락","LILAC",""],
+["strawberry moon","strawberry moon (single)",""],
+["Love wins all","The Winning",""],
+["홀씨","The Winning",""],
+["Shopper","The Winning",""]
+];
+const btn=document.getElementById('btn'),out=document.getElementById('out'),past=document.getElementById('past');
+let count=0,last=-1;
+btn.onclick=()=>{
+  let i;
+  do{i=Math.floor(Math.random()*songs.length)}while(songs.length>1&&i===last);
+  last=i;count++;
+  const [title,album,line]=songs[i];
+  out.className='';
+  const no=String(count).padStart(4,'0'),date=new Date().toLocaleDateString('en-CA');
+  out.innerHTML='<div class="receipt"><h2>IU SONG STORE</h2><p>2027 NEW YEAR RECEIPT</p><hr><div class="row"><span>'+date+'</span><span>No. '+no+'</span></div><hr><div class="row"><span>SONG</span><b class="song"></b></div><div class="row"><span>ALBUM</span><b class="album"></b></div><hr><p class="msg"></p><hr><div class="row"><span>TOTAL</span><b>1 SONG</b></div><div class="row"><span>PAID WITH</span><b>LOVE</b></div><div class="bars"></div><p>HAPPY NEW YEAR 2027</p><p>fan-made, not official</p></div>';
+  out.querySelector('.song').textContent=title;
+  out.querySelector('.album').textContent=album;
+  out.querySelector('.msg').textContent=line||'( your lyric line )';
+  void out.offsetWidth;out.className='print';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.disabled=false;btn.textContent='Draw again';
+    const li=document.createElement('li');li.textContent=count+'. '+title;past.prepend(li);
+  },2000);
+};
+</script>
+</body>
+</html>
