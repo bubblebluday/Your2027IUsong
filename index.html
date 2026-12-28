@@ -28,7 +28,7 @@ hr{border:0;border-top:1px dashed #2b2a28;margin:12px 0}
 .row b{text-align:right}
 .msg{font-size:1.05rem;white-space:pre-line;word-break:keep-all;line-height:1.6;padding:8px 0}
 .bars{height:44px;margin-top:10px;background:repeating-linear-gradient(90deg,#222 0 2px,#0000 2px 4px,#222 4px 5px,#0000 5px 8px,#222 8px 12px,#0000 12px 14px)}
-.print{animation:out 2s steps(24)}
+.print{animation:out 3.5s steps(24)}
 @keyframes out{from{transform:translateY(-100%)}}
 @media(prefers-reduced-motion:reduce){.print{animation:none}}
 ul{list-style:none;padding:0}
@@ -124,7 +124,7 @@ function printSound(){
     f.frequency.value=2500;
     g.gain.value=0.3;
     s.connect(f);f.connect(g);g.connect(ac.destination);
-    s.start(ac.currentTime+k*2/24);
+    s.start(ac.currentTime+k*3.5/24);
   }
 }
 const btn=document.getElementById('btn'),out=document.getElementById('out'),past=document.getElementById('past');
@@ -146,7 +146,7 @@ btn.onclick=()=>{
   setTimeout(()=>{
     btn.disabled=false;btn.textContent='Draw again';
     const li=document.createElement('li');li.textContent=count+'. '+title;past.prepend(li);
-  },2000);
+  },3500);
 };
 </script>
 </body>
