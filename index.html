@@ -108,6 +108,25 @@ const songs = [
 ["Love wins all","The Winning","Dearest, darling, my universe\n날 데려가 줄래?\n나의 이 가난한 상상력으론\n떠올릴 수 없는 곳으로"],
 ["관객이 될게","The Winning","난 나의 너를 믿어\nYou're stunning, so stunning"],
 ];
+let ac;
+function printSound(){
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return;
+  ac=ac||new C();
+  ac.resume();
+  const buf=ac.createBuffer(1,Math.floor(ac.sampleRate*0.05),ac.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  for(let k=0;k<24;k++){
+    const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+    s.buffer=buf;
+    f.type='bandpass';
+    f.frequency.value=2500;
+    g.gain.value=0.3;
+    s.connect(f);f.connect(g);g.connect(ac.destination);
+    s.start(ac.currentTime+k*2/24);
+  }
+}
 const btn=document.getElementById('btn'),out=document.getElementById('out'),past=document.getElementById('past');
 let count=0,last=-1;
 btn.onclick=()=>{
@@ -123,6 +142,7 @@ btn.onclick=()=>{
   out.querySelector('.msg').textContent=line||'( your lyric line )';
   void out.offsetWidth;out.className='print';
   btn.disabled=true;
+  printSound();
   setTimeout(()=>{
     btn.disabled=false;btn.textContent='Draw again';
     const li=document.createElement('li');li.textContent=count+'. '+title;past.prepend(li);
