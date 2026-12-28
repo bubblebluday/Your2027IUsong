@@ -35,7 +35,7 @@ ul{list-style:none;padding:0}
 </head>
 <body>
 <main>
-<h1>Draw your IU song<br>for 2027</h1>
+<h1>What's your IU song<br>for 2027?</h1>
 <div class="booth"><button id="btn">Draw</button><div class="slot"></div></div>
 <div class="feed" aria-live="polite"><div id="out"></div></div>
 <ul id="past"></ul>
@@ -107,7 +107,7 @@ btn.onclick=()=>{
   const [title,album,line]=songs[i];
   out.className='';
   const no=String(count).padStart(4,'0'),date=new Date().toLocaleDateString('en-CA');
-  out.innerHTML='<div class="receipt"><h2>IU SONG STORE</h2><p>2027 NEW YEAR RECEIPT</p><hr><div class="row"><span>'+date+'</span><span>No. '+no+'</span></div><hr><div class="row"><span>SONG</span><b class="song"></b></div><div class="row"><span>ALBUM</span><b class="album"></b></div><hr><p class="msg"></p><hr><div class="row"><span>TOTAL</span><b>1 SONG</b></div><div class="row"><span>PAID WITH</span><b>LOVE</b></div><div class="bars"></div><p>HAPPY NEW YEAR 2027</p><p>fan-made, not official</p></div>';
+  out.innerHTML='<div class="receipt"><h2>IU SONG STORE</h2><p>2027 NEW YEAR RECEIPT</p><hr><div class="row"><span>'+date+'</span><span>No. '+no+'</span></div><hr><div class="row"><span>SONG</span><b class="song"></b></div><div class="row"><span>ALBUM</span><b class="album"></b></div><hr><p class="msg"></p><hr><div class="row"><span>TOTAL</span><b>1 SONG</b></div><div class="row"><span>VALID FOR</span><b>ALL OF 2027</b></div><div class="bars"></div><p>HAPPY NEW YEAR 2027</p><p>fan-made, not official</p></div>';
   out.querySelector('.song').textContent=title;
   out.querySelector('.album').textContent=album;
   out.querySelector('.msg').textContent=line||'( your lyric line )';
