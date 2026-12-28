@@ -6,10 +6,11 @@
 <title>Draw your IU song for 2027</title>
 <meta name="claude:search" content="A fan-made New Year song draw inspired by IU. Press the button and a lilac ticket booth prints a receipt with a song title and a fortune message. Also a fortune gacha or omikuji.">
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" rel="stylesheet">
 <style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#5b3a93}
 *{box-sizing:border-box}
-body{margin:0;background:#5b3a93;color:#fff;font-family:'Courier Prime','Nanum Gothic Coding',monospace;text-align:center}
+body{margin:0;background:#5b3a93;color:#fff;font-family:'Galmuri11',monospace;text-align:center}
 main{max-width:360px;margin:auto;padding:24px 16px}
 h1{font-size:1.6rem;margin:0 0 16px}
 .booth{background:#2e1b52;border-radius:16px;padding:20px;box-shadow:0 6px 14px #0006}
@@ -108,6 +109,7 @@ btn.onclick=()=>{
   out.className='';
   const no=String(count).padStart(4,'0'),date=new Date().toLocaleDateString('en-CA');
   out.innerHTML='<div class="receipt"><h2>IU SONG STORE</h2><p>2027 NEW YEAR RECEIPT</p><hr><div class="row"><span>'+date+'</span><span>No. '+no+'</span></div><hr><div class="row"><span>SONG</span><b class="song"></b></div><div class="row"><span>ALBUM</span><b class="album"></b></div><hr><p class="msg"></p><hr><div class="row"><span>TOTAL</span><b>1 SONG</b></div><div class="row"><span>VALID FOR</span><b>ALL OF 2027</b></div><div class="bars"></div><p>HAPPY NEW YEAR 2027</p><p>fan-made, not official</p></div>';
+  <p>@bubblebluday</p>
   out.querySelector('.song').textContent=title;
   out.querySelector('.album').textContent=album;
   out.querySelector('.msg').textContent=line||'( your lyric line )';
