@@ -245,5 +245,24 @@ document.querySelector('.booth').addEventListener('click',e=>{
   if(e.target!==btn&&!btn.disabled)btn.click();
 });
 </script>
+<script>
+const again=document.createElement('button');
+again.textContent='Try again ↻';
+again.style.margin='12px 0';
+again.hidden=count<MAX;
+document.querySelector('.booth').after(again);
+btn.addEventListener('click',()=>{
+  if(count>=MAX)setTimeout(()=>{again.hidden=false},3700);
+});
+again.onclick=()=>{
+  count=0;
+  try{localStorage.removeItem('iuDraws')}catch(e){}
+  btn.disabled=false;
+  out.innerHTML='';
+  past.innerHTML='';
+  showCount();
+  again.hidden=true;
+};
+</script>
 </body>
 </html>
