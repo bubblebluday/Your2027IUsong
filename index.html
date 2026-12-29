@@ -150,19 +150,25 @@ btn.onclick=()=>{
 };
 </script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap');
-:root,body{background-color:#f4c542}
-body{color:#4a2b06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23fff6d5' font-size='26'%3E%3Ctext x='10' y='34'%3E★%3C/text%3E%3Ctext x='82' y='58'%3E♪%3C/text%3E%3Ctext x='34' y='102'%3E♫%3C/text%3E%3Ctext x='104' y='126' font-size='16'%3E✦%3C/text%3E%3C/g%3E%3C/svg%3E")}
-h1,.booth,#past,main>p{font-family:'Bagel Fat One',cursive}
-h1{font-size:1.7rem;color:#fff8dc;text-shadow:2px 2px 0 #9a5b00,4px 4px 0 #4a2b06}
-.booth{position:relative;margin:0 38px;padding:16px 16px 18px;border:4px solid #4a2b06;border-radius:70px 70px 14px 14px;background:linear-gradient(135deg,#fff1a8,#e3a514 45%,#ffe27a 65%,#b87700);box-shadow:5px 6px 0 #4a2b06}
-.booth::before{content:"★ LUCKY 2027 ★\A PULL THE LEVER →";white-space:pre;display:block;background:#4a2b06;color:#ffe27a;border-radius:40px 40px 8px 8px;padding:16px 4px;line-height:1.8;font-size:.9rem}
-#btn{position:absolute;right:-38px;top:24px;width:46px;height:46px;padding:0;font-size:0;border-radius:50%;border:3px solid #4a2b06;background:radial-gradient(circle at 35% 30%,#ffb3a7,#d62f20 55%,#8c140b);box-shadow:none;transition:transform .3s}
-#btn::after{content:"";position:absolute;left:14px;top:40px;width:12px;height:66px;background:linear-gradient(90deg,#777,#fff,#777);border:2px solid #4a2b06;z-index:-1}
-#btn:disabled{opacity:1;transform:translateY(46px)}
-#btn:disabled::after{height:20px}
-#left{margin:10px 0 0;font-size:1.1rem}
-.slot{margin:8px 0 0;border:2px solid #fff1a8}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,900&display=swap');
+:root,body{background-color:#8e2f2a}
+body{color:#fbeed2;background-image:repeating-linear-gradient(0deg,#0000 0 30px,#1a0b0966 30px 34px,#0000 34px 38px,#e0685a55 38px 52px),repeating-linear-gradient(90deg,#0000 0 30px,#1a0b0966 30px 34px,#0000 34px 38px,#e0685a55 38px 52px)}
+h1,.booth,#past,main>p{font-family:'Playfair Display',serif;font-style:italic}
+main>p,#past{text-shadow:1px 1px 3px #000}
+h1{font-size:2.1rem;font-weight:900;line-height:1.15;padding:14px 8px;color:#ffe3a1;background:#2a0f0cee;border:4px double #e8bd62;border-radius:8px;text-shadow:2px 2px 0 #7a1d17}
+h1::before,h1::after{content:"✦ ♪ ✦";display:block;font-size:.9rem;color:#e8bd62}
+.booth{position:relative;margin:0 60px 0 8px;padding:16px 16px 0;border:4px solid #4a2b06;border-radius:70px 70px 14px 14px;background:linear-gradient(135deg,#fff1a8,#d99a14 45%,#ffe27a 65%,#a96c00);box-shadow:0 6px 12px #0008;color:#3a1d04}
+.booth::before{content:"★ Lucky 2027 ★\A Pull the Lever →";white-space:pre;display:block;background:#2a0f0c;border-radius:40px 40px 8px 8px;padding:14px 4px;line-height:1.8;font-size:.95rem;font-weight:900;animation:blink 1s steps(2,jump-none) infinite}
+@keyframes blink{from{color:#fff7c2;text-shadow:0 0 6px #ffd23f,0 0 14px #ff9d00}to{color:#8a6a2a;text-shadow:none}}
+#btn{position:absolute;right:-55px;top:14px;width:52px;height:52px;padding:0;font-size:0;z-index:3;border-radius:50%;border:3px solid #2a0f0c;background:radial-gradient(circle at 35% 30%,#ffc9bf,#d62f20 55%,#7a0f08);box-shadow:0 3px 6px #0008;transition:transform .3s}
+#btn:disabled{opacity:1;transform:translateY(56px)}
+.rod{position:absolute;right:-36px;top:56px;width:14px;height:auto;bottom:calc(100% - 140px);background:linear-gradient(90deg,#555,#fff 45%,#666);border:2px solid #2a0f0c;border-radius:6px;transition:top .3s;z-index:1}
+#btn:disabled~.rod{top:112px}
+.booth::after{content:"";position:absolute;right:-46px;top:130px;width:34px;height:34px;border-radius:50%;background:radial-gradient(#ddd 20%,#555 25% 55%,#d99a14 60%);border:3px solid #2a0f0c;z-index:2}
+#left{margin:10px 0 0;font-size:1.1rem;font-weight:900}
+.slot{height:18px;margin:12px -8px 10px;background:#0b0403;border:4px solid #8a5a00;border-radius:9px;box-shadow:0 2px 0 #fff1a8}
+.feed{position:relative;z-index:2;margin:-23px 80px 0 28px}
+@media(prefers-reduced-motion:reduce){.booth::before{animation:none;color:#fff7c2}}
 </style>
 <script>
 function printSound(){
@@ -176,11 +182,14 @@ function printSound(){
   l.connect(d);d.connect(g.gain);o.connect(g);g.connect(ac.destination);
   o.start(t);l.start(t);o.stop(t+3.5);l.stop(t+3.5);
 }
-const draw=btn.onclick,left=document.createElement('p');
-left.id='left';document.querySelector('.booth').appendChild(left);
+const draw=btn.onclick,booth=document.querySelector('.booth');
+const left=document.createElement('p'),rod=document.createElement('span');
+left.id='left';rod.className='rod';
+booth.insertBefore(left,booth.querySelector('.slot'));
+booth.appendChild(rod);
 btn.setAttribute('aria-label','Draw');
 try{count=Number(localStorage.getItem('iuDraws'))||0}catch(e){}
-function showCount(){left.textContent=count+' / 5 DRAWS'}
+function showCount(){left.textContent=count+' / 5 draws'}
 showCount();
 if(count>=5)btn.disabled=true;
 btn.onclick=()=>{
