@@ -276,5 +276,68 @@ document.querySelector('.feed').after(again);
 #past:empty{display:none}
 main>p:last-of-type{margin-left:8px;margin-right:60px}
 </style>
+<style>
+.save{display:block;width:calc(100% - 68px);margin:8px 60px 16px 8px;padding:14px 8px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:1.1rem;color:#2a0f0c;background:linear-gradient(135deg,#fff1a8,#d99a14 45%,#ffe27a 65%,#a96c00);border:4px solid #4a2b06;border-radius:14px}
+.save[hidden]{display:none}
+</style>
+<script>
+const save=document.createElement('button');
+save.className='save';save.textContent='Save Receipt ↓';save.hidden=true;
+again.after(save);
+let timer;
+btn.addEventListener('click',()=>{save.hidden=true;clearTimeout(timer);timer=setTimeout(()=>{save.hidden=false},3600)});
+again.addEventListener('click',()=>{clearTimeout(timer);save.hidden=true});
+
+save.onclick=()=>{
+  const r=out.querySelector('.receipt');
+  if(!r)return;
+  const F="'Courier Prime','Galmuri11',monospace",W=320,ops=[];
+  const c=document.createElement('canvas'),x=c.getContext('2d');
+  let y=40;
+  const text=(s,size,gap,bold)=>{
+    x.font=(bold?'bold ':'')+size+'px '+F;
+    s.split('\n').forEach(part=>{
+      let line='';
+      part.split(' ').forEach(word=>{
+        const test=line?line+' '+word:word;
+        if(line&&x.measureText(test).width>W-48){ops.push([line,size,bold,y]);y+=gap;line=word}else line=test;
+      });
+      ops.push([line,size,bold,y]);y+=gap;
+    });
+  };
+  const dash=()=>{ops.push(['-'.repeat(34),11,false,y]);y+=22};
+  const q=s=>r.querySelector(s).textContent;
+  const top=r.querySelector('.row').textContent.match(/^(.*?)(No\. \d+)$/);
+  text('IU SONG STORE',17,24,true);text('2027 NEW YEAR RECEIPT',12,20);dash();
+  text(top?top[1]+'   '+top[2]:'',12,20);dash();
+  text('SONG',11,17);text(q('.song'),14,22,true);
+  text('ALBUM',11,17);text(q('.album'),13,22,true);dash();
+  text(q('.msg'),13,24);dash();
+  text('VALID FOR ALL OF 2027',12,26,true);
+  const barY=y;y+=62;
+  text('HAPPY NEW YEAR 2027',12,20);text('fan-made, not official',11,18);text('@bubblebluday',12,18);
+  const H=y+16;
+  c.width=W*3;c.height=H*3;x.scale(3,3);
+  x.fillStyle='#f7f5ee';x.fillRect(0,0,W,H);
+  x.fillStyle='#8e2f2a';
+  for(let i=0;i<W;i+=16){
+    x.beginPath();x.moveTo(i,0);x.lineTo(i+8,8);x.lineTo(i+16,0);x.fill();
+    x.beginPath();x.moveTo(i,H);x.lineTo(i+8,H-8);x.lineTo(i+16,H);x.fill();
+  }
+  x.fillStyle='#2b2a28';x.textAlign='center';
+  ops.forEach(([s,size,bold,ty])=>{x.font=(bold?'bold ':'')+size+'px '+F;x.fillText(s,W/2,ty)});
+  for(let i=50,k=0;i<270;i+=[4,7,3,8,5][k++%5])x.fillRect(i,barY,k%3?2:4,36);
+  c.toBlob(blob=>{
+    const file=new File([blob],'iu-2027-receipt.png',{type:'image/png'});
+    const phone=/iPhone|iPad|Android/i.test(navigator.userAgent);
+    if(phone&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file]}).catch(()=>{});
+      return;
+    }
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=file.name;a.click();
+  });
+};
+</script>
 </body>
 </html>
