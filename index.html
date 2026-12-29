@@ -149,5 +149,46 @@ btn.onclick=()=>{
   },3500);
 };
 </script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap');
+:root,body{background-color:#f4c542}
+body{color:#4a2b06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23fff6d5' font-size='26'%3E%3Ctext x='10' y='34'%3E★%3C/text%3E%3Ctext x='82' y='58'%3E♪%3C/text%3E%3Ctext x='34' y='102'%3E♫%3C/text%3E%3Ctext x='104' y='126' font-size='16'%3E✦%3C/text%3E%3C/g%3E%3C/svg%3E")}
+h1,.booth,#past,main>p{font-family:'Bagel Fat One',cursive}
+h1{font-size:1.7rem;color:#fff8dc;text-shadow:2px 2px 0 #9a5b00,4px 4px 0 #4a2b06}
+.booth{position:relative;margin:0 38px;padding:16px 16px 18px;border:4px solid #4a2b06;border-radius:70px 70px 14px 14px;background:linear-gradient(135deg,#fff1a8,#e3a514 45%,#ffe27a 65%,#b87700);box-shadow:5px 6px 0 #4a2b06}
+.booth::before{content:"★ LUCKY 2027 ★\A PULL THE LEVER →";white-space:pre;display:block;background:#4a2b06;color:#ffe27a;border-radius:40px 40px 8px 8px;padding:16px 4px;line-height:1.8;font-size:.9rem}
+#btn{position:absolute;right:-38px;top:24px;width:46px;height:46px;padding:0;font-size:0;border-radius:50%;border:3px solid #4a2b06;background:radial-gradient(circle at 35% 30%,#ffb3a7,#d62f20 55%,#8c140b);box-shadow:none;transition:transform .3s}
+#btn::after{content:"";position:absolute;left:14px;top:40px;width:12px;height:66px;background:linear-gradient(90deg,#777,#fff,#777);border:2px solid #4a2b06;z-index:-1}
+#btn:disabled{opacity:1;transform:translateY(46px)}
+#btn:disabled::after{height:20px}
+#left{margin:10px 0 0;font-size:1.1rem}
+.slot{margin:8px 0 0;border:2px solid #fff1a8}
+</style>
+<script>
+function printSound(){
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return;
+  if(navigator.audioSession)navigator.audioSession.type='playback';
+  ac=ac||new C();ac.resume();
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),d=ac.createGain();
+  o.type='sawtooth';o.frequency.value=850;
+  g.gain.value=0.12;l.frequency.value=45;d.gain.value=0.05;
+  l.connect(d);d.connect(g.gain);o.connect(g);g.connect(ac.destination);
+  o.start(t);l.start(t);o.stop(t+3.5);l.stop(t+3.5);
+}
+const draw=btn.onclick,left=document.createElement('p');
+left.id='left';document.querySelector('.booth').appendChild(left);
+btn.setAttribute('aria-label','Draw');
+try{count=Number(localStorage.getItem('iuDraws'))||0}catch(e){}
+function showCount(){left.textContent=count+' / 5 DRAWS'}
+showCount();
+if(count>=5)btn.disabled=true;
+btn.onclick=()=>{
+  if(count>=5)return;
+  draw();showCount();
+  try{localStorage.setItem('iuDraws',count)}catch(e){}
+  if(count>=5)setTimeout(()=>{btn.disabled=true},3600);
+};
+</script>
 </body>
 </html>
