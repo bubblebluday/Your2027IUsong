@@ -182,6 +182,7 @@ function printSound(){
   l.connect(d);d.connect(g.gain);o.connect(g);g.connect(ac.destination);
   o.start(t);l.start(t);o.stop(t+3.5);l.stop(t+3.5);
 }
+const MAX=5;
 const draw=btn.onclick,booth=document.querySelector('.booth');
 const left=document.createElement('p'),rod=document.createElement('span');
 left.id='left';rod.className='rod';
@@ -189,14 +190,14 @@ booth.insertBefore(left,booth.querySelector('.slot'));
 booth.appendChild(rod);
 btn.setAttribute('aria-label','Draw');
 try{count=Number(localStorage.getItem('iuDraws'))||0}catch(e){}
-function showCount(){left.textContent=count+' / 5 draws'}
+function showCount(){left.textContent=count+' / '+MAX+' draws'}
 showCount();
-if(count>=5)btn.disabled=true;
+if(count>=MAX)btn.disabled=true;
 btn.onclick=()=>{
-  if(count>=5)return;
+  if(count>=MAX)return;
   draw();showCount();
   try{localStorage.setItem('iuDraws',count)}catch(e){}
-  if(count>=5)setTimeout(()=>{btn.disabled=true},3600);
+  if(count>=MAX)setTimeout(()=>{btn.disabled=true},3600);
 };
 </script>
 <style>
