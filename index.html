@@ -199,5 +199,28 @@ btn.onclick=()=>{
   if(count>=5)setTimeout(()=>{btn.disabled=true},3600);
 };
 </script>
+<style>
+body{min-height:100vh}
+</style>
+<script>
+function printSound(){
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return;
+  if(navigator.audioSession)navigator.audioSession.type='playback';
+  ac=ac||new C();ac.resume();
+  // [开始时间, 长度, 音高]
+  [[0,.25,850],[.35,.95,900],[1.4,.2,820],[1.65,.25,860],[2.05,.75,880],[2.95,.55,840]].forEach(([at,len,hz])=>{
+    const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),d=ac.createGain();
+    o.type='sawtooth';o.frequency.value=hz;
+    g.gain.value=0;
+    g.gain.setValueAtTime(0.12,t);
+    g.gain.setValueAtTime(0,t+len);
+    d.gain.value=0.04;l.frequency.value=45;
+    const v=ac.createGain();v.gain.value=1;
+    l.connect(d);d.connect(v.gain);o.connect(v);v.connect(g);g.connect(ac.destination);
+    o.start(t);l.start(t);o.stop(t+len);l.stop(t+len);
+  });
+}
+</script>
 </body>
 </html>
