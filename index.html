@@ -319,7 +319,7 @@ save.onclick=()=>{
   const H=y+16;
   c.width=W*3;c.height=H*3;x.scale(3,3);
   x.fillStyle='#f7f5ee';x.fillRect(0,0,W,H);
-  x.fillStyle='#8e2f2a';
+  x.fillStyle='#000000';
   for(let i=0;i<W;i+=16){
     x.beginPath();x.moveTo(i,0);x.lineTo(i+8,8);x.lineTo(i+16,0);x.fill();
     x.beginPath();x.moveTo(i,H);x.lineTo(i+8,H-8);x.lineTo(i+16,H);x.fill();
@@ -339,5 +339,8 @@ save.onclick=()=>{
   });
 };
 </script>
+<style>
+.save{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;box-shadow:0 5px 0 #000}
+</style>
 </body>
 </html>
