@@ -209,7 +209,7 @@ function printSound(){
   if(navigator.audioSession)navigator.audioSession.type='playback';
   ac=ac||new C();ac.resume();
   // [开始时间, 长度, 音高]
-  [[0,.25,850],[.35,.95,900],[1.4,.2,820],[1.65,.25,860],[2.05,.75,880],[2.95,.55,840]].forEach(([at,len,hz])=>{
+  [[0,.25,850],[.35,.95,850],[1.4,.2,850],[1.65,.25,850],[2.05,.75,850],[2.95,.55,850]].forEach(([at,len,hz])=>{
     const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),d=ac.createGain();
     o.type='sawtooth';o.frequency.value=hz;
     g.gain.value=0;
